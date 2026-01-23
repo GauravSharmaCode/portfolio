@@ -1,38 +1,58 @@
-# create-svelte
+# Portfolio Website (Next.js)
 
-Everything you need to build a Svelte project, powered by [`create-svelte`](https://github.com/sveltejs/kit/tree/master/packages/create-svelte).
+Personal portfolio built with Next.js 14, React 18, TypeScript, and Tailwind CSS. The site highlights projects, technical focus areas, and contact details, with smooth scrolling sections and a particles background effect.
 
-## Creating a project
+## Features
 
-If you're seeing this, you've probably already done this step. Congrats!
+- Responsive layout with mobile navigation and animated background
+- Modular section components for hero, tech stack, projects, and about copy
+- Tailwind CSS utility styling with custom fonts via Google Fonts
+- Deployed on Vercel with static optimization for the main page
+
+## Getting Started
+
+1. Install dependencies:
 
 ```bash
-# create a new project in the current directory
-npm create svelte@latest
-
-# create a new project in my-app
-npm create svelte@latest my-app
+npm install
 ```
 
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+2. Run the local development server:
 
 ```bash
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+The app becomes available at http://localhost:3000. Hot reloading is enabled by default.
 
-To create a production version of your app:
+## Available Scripts
 
-```bash
-npm run build
+- `npm run dev` – start the Next.js development server
+- `npm run build` – generate the optimized production build
+- `npm run start` – serve the production build locally (after running build)
+
+## Project Structure
+
+```
+app/
+	layout.tsx          # Root layout loading fonts and wrapping the shell
+	page.tsx            # Homepage entry that renders the Main component
+components/
+	common/             # Reusable UI pieces (TechIcons, Step)
+	layout/             # Header, Footer, AppShell containers
+	sections/           # Intro, Projects, About sections
+data/                 # Structured content for projects and benefits
+public/               # Static assets (profile image, particles config)
+tailwind.config.js    # Tailwind theme configuration
+postcss.config.js     # PostCSS setup used by Tailwind
 ```
 
-You can preview the production build with `npm run preview`.
+## Deployment
 
-> To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.
+This project targets Vercel. When pushing to the main branch, Vercel will:
+
+1. Install dependencies using the Node version defined in package.json
+2. Run `npm run build`
+3. Serve the statically generated output
+
+Ensure environment variables (if any) are added through the Vercel dashboard. Build artifacts such as .next remain excluded from version control; Vercel generates them during each deployment.
