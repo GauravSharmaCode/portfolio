@@ -1,20 +1,20 @@
 # Portfolio Website (Next.js)
 
-Personal portfolio built with Next.js 14, React 18, TypeScript, and Tailwind CSS. The site highlights projects, technical focus areas, and contact details, with smooth scrolling sections and a particles background effect.
+Freelance-focused portfolio for Gaurav Sharma. It presents backend diagnosis, API integrations, and workflow automation, with a reproducible debugging example and a browser-side project brief.
 
 ## Features
 
-- Responsive layout with mobile navigation and animated background
-- Modular section components for hero, tech stack, projects, and about copy
-- Tailwind CSS utility styling with custom fonts via Google Fonts
-- Deployed on Vercel with static optimization for the main page
+- Responsive one-page layout with a project enquiry path
+- Services, verified public projects, professional background, and delivery process
+- Independent duplicate-event demonstration using fictional data
+- Email draft and clipboard fallback; no enquiry data is submitted to a server
 
 ## Getting Started
 
 1. Install dependencies:
 
 ```bash
-npm install
+npm ci
 ```
 
 2. Run the local development server:
@@ -23,36 +23,34 @@ npm install
 npm run dev
 ```
 
-The app becomes available at http://localhost:3000. Hot reloading is enabled by default.
+The app becomes available at http://localhost:3000.
+
+3. Run the debugging example:
+
+```bash
+npx tsx examples/duplicate-invoice/run-check.ts
+```
+
+The expected result is 3 delivery attempts, 3 invoices before the identity check, 2 distinct events, and 2 invoices after it.
 
 ## Available Scripts
 
-- `npm run dev` – start the Next.js development server
-- `npm run build` – generate the optimized production build
-- `npm run start` – serve the production build locally (after running build)
+- `npm run dev` — start the Next.js development server
+- `npm run build` — generate the production build
+- `npm run start` — serve the production build locally
 
 ## Project Structure
 
-```
-app/
-	layout.tsx          # Root layout loading fonts and wrapping the shell
-	page.tsx            # Homepage entry that renders the Main component
-components/
-	common/             # Reusable UI pieces (TechIcons, Step)
-	layout/             # Header, Footer, AppShell containers
-	sections/           # Intro, Projects, About sections
-data/                 # Structured content for projects and benefits
-public/               # Static assets (profile image, particles config)
-tailwind.config.js    # Tailwind theme configuration
-postcss.config.js     # PostCSS setup used by Tailwind
+```text
+app/                         # App Router layout, metadata, and homepage
+components/layout/           # Header, footer, and page shell
+components/sections/         # Homepage sections
+components/common/           # Shared event diagram
+data/                        # Services, projects, skills, and site details
+examples/duplicate-invoice/  # Runnable fictional debugging fixture
+public/                      # Profile image and icon
 ```
 
 ## Deployment
 
-This project targets Vercel. When pushing to the main branch, Vercel will:
-
-1. Install dependencies using the Node version defined in package.json
-2. Run `npm run build`
-3. Serve the statically generated output
-
-Ensure environment variables (if any) are added through the Vercel dashboard. Build artifacts such as .next remain excluded from version control; Vercel generates them during each deployment.
+The project targets Vercel. Pushing the approved branch lets Vercel install dependencies, run `npm run build`, and serve the generated output. No environment variables are required for the enquiry flow because it opens a local email draft.

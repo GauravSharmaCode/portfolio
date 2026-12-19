@@ -1,11 +1,22 @@
-export interface StepData {
+export type ServiceId = "debugging" | "integrations" | "automation" | "other";
+
+export interface Service {
+    id: Exclude<ServiceId, "other">;
     name: string;
-    icon: string;
-    description: string;
-    href?: string;
+    request: string;
+    outcome: string;
 }
 
-export interface Benefit {
+export interface Project {
     name: string;
-    description: string;
+    problem: string;
+    decision: string;
+    behavior: string;
+    href: string;
+    linkLabel: string;
+}
+
+export interface SkillGroup {
+    name: string;
+    skills: string[];
 }

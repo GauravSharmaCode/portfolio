@@ -1,43 +1,106 @@
-import { Benefit, StepData } from "./types";
+import { Project, Service, SkillGroup } from "./types";
 
-export const steps: StepData[] = [
+export const site = {
+    name: "Gaurav Sharma",
+    title: "Senior Software Engineer",
+    url: "https://gauravsharmacode.vercel.app",
+    email: "shrma.gurv@gmail.com",
+    github: "https://github.com/GauravSharmaCode",
+    linkedin: "https://www.linkedin.com/in/gauravsharmacode/",
+    description:
+        "Gaurav Sharma investigates hard-to-reproduce backend bugs and builds APIs, integrations, and workflow automation. Request a scoped quote.",
+};
+
+export const services: Service[] = [
     {
-        name: "Document Search Service",
-        icon: "fa-solid fa-database",
-        description:
-            "A backend-focused document search service built with TypeScript, designed around clean APIs, efficient querying, and predictable system behavior. Emphasizes structured data access, indexing strategies, and backend reliability.",
-        href: "https://github.com/GauravSharmaCode/document-search-service",
+        id: "debugging",
+        name: "Backend diagnosis & bug fixes",
+        request: "Some orders appear twice and we cannot reproduce it.",
+        outcome:
+            "A scoped investigation of one issue, findings with evidence, and a recommended next step. If the cause is uncertain, you get what was ruled out and what to capture next. Implementation is quoted separately unless already included.",
     },
     {
-        name: "AI Study Planner",
-        icon: "fa-solid fa-brain",
-        description:
-            "An AI-assisted backend system that generates personalized study plans using constrained GenAI logic. Designed with clear boundaries between decision-making, data storage, and API layers to avoid opaque or unreliable automation.",
-        href: "https://github.com/GauravSharmaCode/AI-Study-Planner",
+        id: "integrations",
+        name: "API development & integrations",
+        request: "Our checkout and invoicing tools get out of sync.",
+        outcome:
+            "An agreed endpoint or integration, handling for expected failure cases, tests, and setup instructions.",
     },
     {
-        name: "Live Chat Application",
-        icon: "fa-solid fa-comments",
-        description:
-            "A real-time messaging system built using WebSockets, supporting private and group communication. Focused on authentication, message persistence, and handling concurrent users with predictable, low-latency behavior.",
-        href: "https://github.com/GauravSharmaCode/LiveChatApp-main",
+        id: "automation",
+        name: "Workflow & AI automation",
+        request: "Our team manually looks up the same information in three tools.",
+        outcome:
+            "One defined workflow, or a scoped AI connection to an approved data source, with access limits, error handling, and a handover guide. Model Context Protocol (MCP) is one implementation option.",
     },
 ];
 
-export const benefits: Benefit[] = [
+export const projects: Project[] = [
     {
-        name: "a self-taught engineer",
-        description:
-            "I learned software development through hands-on experimentation, production exposure, and continuous self-study. What started with HTML, CSS, and JavaScript evolved into backend systems, APIs, databases, and distributed workflows.",
+        name: "Document Search Service",
+        problem: "A document API needs search without exposing one tenant's records to another.",
+        decision:
+            "Keep document metadata in PostgreSQL, search text in Elasticsearch, and require a tenant identifier at the API boundary.",
+        behavior:
+            "The public prototype includes tenant-scoped document and search routes, Redis caching and rate limiting, health checks, and Docker setup instructions.",
+        href: "https://github.com/GauravSharmaCode/document-search-service",
+        linkLabel: "Inspect Document Search Service",
     },
     {
-        name: "a problem solver focused on systems",
-        description:
-            "I enjoy working on problems that involve system behavior, failure modes, and edge cases. My interests lean toward backend engineering, asynchronous workflows, and understanding how software behaves under real-world load.",
+        name: "pi-memory",
+        problem: "An AI agent needs durable local context without sending its memory store to a hosted service.",
+        decision:
+            "Store the work journal in local files and SQLite, then expose the same tools through a command-line interface and a local MCP server.",
+        behavior:
+            "The public project supports search, structured work entries, and keyword search when local embeddings are unavailable.",
+        href: "https://github.com/GauravSharmaCode/pi-memory",
+        linkLabel: "Inspect pi-memory",
     },
     {
-        name: "a clear and dependable communicator",
+        name: "AI Study Planner",
+        problem: "A generated study plan needs to remain usable after a planned session is skipped.",
+        decision:
+            "Separate user authentication from schedule generation, and put skipped-session rescheduling in a background worker.",
+        behavior:
+            "The public services expose plan and session routes, use separate PostgreSQL databases, and include Docker Compose setup instructions.",
+        href: "https://github.com/GauravSharmaCode/AI-Study-Planner",
+        linkLabel: "Inspect AI Study Planner",
+    },
+];
+
+export const skillGroups: SkillGroup[] = [
+    {
+        name: "Backend",
+        skills: ["TypeScript", "Node.js", "Express", "REST APIs"],
+    },
+    {
+        name: "Data",
+        skills: ["MySQL", "PostgreSQL", "MongoDB", "Redis"],
+    },
+    {
+        name: "Cloud",
+        skills: ["AWS Lambda", "SQS", "EventBridge", "Docker"],
+    },
+    {
+        name: "Automation",
+        skills: ["MCP servers", "Background jobs", "AI-assisted workflows"],
+    },
+];
+
+export const processSteps = [
+    {
+        name: "Scope",
         description:
-            "I value direct, transparent communication and believe strong engineering outcomes depend on shared understanding. This approach helps teams move faster and avoid repeated mistakes.",
+            "Send the symptom or outcome you want. I confirm what I need, what you will receive, and the cost before paid work starts.",
+    },
+    {
+        name: "Investigate or build",
+        description:
+            "I work against the agreed scope and share material findings or progress rather than disappearing until handover.",
+    },
+    {
+        name: "Verify and hand over",
+        description:
+            "You receive the findings or code, the steps used to verify it, setup notes where relevant, and any remaining risks.",
     },
 ];

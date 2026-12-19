@@ -1,105 +1,68 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
+import { useState } from "react";
 
 interface Tab {
     name: string;
     link: string;
 }
 
-interface HeaderProps {
-    y: number;
-}
+const tabs: Tab[] = [
+    { name: "Services", link: "#services" },
+    { name: "Work", link: "#projects" },
+    { name: "About", link: "#about" },
+];
 
-export default function Header({ y }: HeaderProps) {
-    const tabs: Tab[] = [
-        { name: "Projects", link: "#projects" },
-        { name: "About me", link: "#about" },
-        { name: "Blogs", link: "https://gauravs-blogs.onrender.com" }
-    ];
-
+export default function Header({ y }: { y: number }) {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     const handleNavClick = (link: string) => {
         setIsMenuOpen(false);
-        if (link.startsWith("#")) {
-            const target = document.querySelector(link);
-            target?.scrollIntoView({ behavior: "smooth" });
-            return;
-        }
-
-        window.open(link, "_blank", "noopener,noreferrer");
+        document.querySelector(link)?.scrollIntoView({ behavior: "smooth" });
     };
 
     return (
         <header
-            className={`sticky z-[10] top-0 duration-200 px-6 flex items-center justify-between border-b border-solid ${
+            className={`sticky top-0 z-20 border-b px-4 duration-200 sm:px-6 ${
                 y > 0
-                    ? "py-4 bg-slate-950 border-violet-950"
-                    : "py-6 bg-transparent border-transparent"
+                    ? "border-slate-800 bg-slate-950/95 py-3 backdrop-blur"
+                    : "border-transparent bg-transparent py-5"
             }`}
         >
-            <h1 className="font-medium">
-                <b className="font-bold poppins">Gaurav</b> <span>Sharma</span>
-            </h1>
-            <div className="sm:hidden">
+            <div className="flex items-center justify-between gap-4">
+                <a href="#top" className="rounded-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-300">
+                    Gaurav Sharma
+                </a>
                 <button
                     type="button"
-                    aria-label="Toggle navigation"
-                    className="h-10 w-10 grid place-items-center rounded-full bg-slate-900 text-white hover:bg-slate-800 duration-200"
+                    className="grid h-11 min-w-11 place-items-center rounded-md border border-slate-700 px-3 md:hidden"
+                    aria-expanded={isMenuOpen}
+                    aria-controls="mobile-navigation"
                     onClick={() => setIsMenuOpen((open) => !open)}
                 >
-                    <i className={`fa-solid ${isMenuOpen ? "fa-xmark" : "fa-bars"}`} />
+                    {isMenuOpen ? "Close" : "Menu"}
                 </button>
-            </div>
-            <div className="sm:flex items-center gap-4 hidden">
-                {tabs.map((tab) => (
-                    <a
-                        key={tab.link}
-                        href={tab.link}
-                        className="duration-200 hover:text-violet-400"
-                        target={tab.name === "Blogs" ? "_blank" : ""}
-                        rel={tab.name === "Blogs" ? "noopener noreferrer" : ""}
-                    >
-                        <p>{tab.name}</p>
+                <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
+                    {tabs.map((tab) => (
+                        <a key={tab.link} className="nav-link" href={tab.link}>
+                            {tab.name}
+                        </a>
+                    ))}
+                    <a className="primary-action px-4 py-2" href="#contact">
+                        Describe your project
                     </a>
-                ))}
-                
-                <a href="#contact">
-                    <button
-                        className="blueShadow relative overflow-hidden px-5 py-2 group rounded-full bg-white text-slate-950"
-                    >
-                        <div
-                            className="absolute top-0 right-full w-full h-full bg-violet-400 opacity-20 group-hover:translate-x-full z-0 duration-200"
-                        />
-                        <h4 className="relative z-9">Get in touch</h4>
-                    </button>
-                </a>
+                </nav>
             </div>
             {isMenuOpen && (
-                <nav className="absolute left-0 top-full w-full border-b border-violet-950 bg-slate-950 sm:hidden">
-                    <ul className="flex flex-col gap-2 px-6 py-4">
-                        {tabs.map((tab) => (
-                            <li key={tab.link}>
-                                <button
-                                    type="button"
-                                    className="w-full text-left py-2 duration-200 hover:text-violet-400"
-                                    onClick={() => handleNavClick(tab.link)}
-                                >
-                                    {tab.name}
-                                </button>
-                            </li>
-                        ))}
-                        <li>
-                            <a
-                                href="#contact"
-                                className="block w-full text-center rounded-full bg-white px-5 py-2 text-slate-950 duration-200 hover:bg-violet-200"
-                                onClick={() => setIsMenuOpen(false)}
-                            >
-                                Get in touch
-                            </a>
-                        </li>
-                    </ul>
+                <nav id="mobile-navigation" className="mt-3 grid gap-2 border-t border-slate-800 py-3 md:hidden" aria-label="Mobile">
+                    {tabs.map((tab) => (
+                        <button key={tab.link} type="button" className="rounded-md px-2 py-3 text-left hover:bg-slate-900" onClick={() => handleNavClick(tab.link)}>
+                            {tab.name}
+                        </button>
+                    ))}
+                    <a className="primary-action mt-1" href="#contact" onClick={() => setIsMenuOpen(false)}>
+                        Describe your project
+                    </a>
                 </nav>
             )}
         </header>
