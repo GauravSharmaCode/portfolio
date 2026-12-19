@@ -1,51 +1,15 @@
+import { site } from "../../data/content";
+
 export default function Footer() {
     return (
-        <footer
-            id="contact"
-            className="py-20 sm:py-32 bg-black border-t border-solid border-violet-950 flex flex-col gap-4 sm:gap-8 justify-center items-center"
-        >
-            <p className="px-4 py-2 bg-white text-slate-950 font-medium">
-                Connect with me &darr;
-            </p>
-            <div className="flex flex-col gap-4 items-center justify-center">
-                <p>
-                    <b className="pr-2">Email</b>
-                    <a href="mailto:shrma.gurv@gmail.com" target="_blank" rel="noopener noreferrer">
-                        shrma.gurv@gmail.com
-                    </a>
-                </p>
-                <p>
-                    <b className="pr-2">GitHub</b>
-                    <a
-                        href="https://github.com/GauravSharmaCode"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-violet-400"
-                    >
-                        GauravSharmaCode
-                        <sup>
-                            <span className="text-xs scale-75 pl-0.5">
-                                <i className="fa-solid fa-arrow-up-right-from-square text-xs scale-[75%]" />
-                            </span>
-                        </sup>
-                    </a>
-                </p>
-                <p>
-                    <b className="pr-2">LinkedIn</b>
-                    <a
-                        href="https://www.linkedin.com/in/gauravsharmacode/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-violet-400"
-                    >
-                        gaurav_sharma-code
-                        <sup>
-                            <span className="text-xs scale-75 pl-0.5">
-                                <i className="fa-solid fa-arrow-up-right-from-square text-xs scale-[75%]" />
-                            </span>
-                        </sup>
-                    </a>
-                </p>
+        <footer className="mt-8 border-t border-slate-800 px-4 py-8 text-sm text-slate-400 sm:px-6">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <p>© {new Date().getFullYear()} {site.name}. Quotes are agreed before paid work.</p>
+                <div className="flex flex-wrap gap-4">
+                    <a className="nav-link" href={`mailto:${site.email}`}>Email</a>
+                    <a className="nav-link" href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a className="nav-link" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                </div>
             </div>
         </footer>
     );

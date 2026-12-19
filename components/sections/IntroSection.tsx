@@ -1,40 +1,31 @@
+import EventDiagram from "../common/EventDiagram";
+
 export default function IntroSection() {
     return (
-        <section
-            id="introPage"
-            className="grid grid-cols-1 lg:grid-cols-2 gap-10 py-8 sm:py-14"
-        >
-            <div className="flex flex-col lg:justify-center text-center lg:text-left gap-6 md:gap-8 lg:gap-10">
-                <h2 className="font-semibold text-4xl sm:text-5xl md:text-6xl">
-                    Hi! I&apos;m <span className="poppins text-violet-400">Gaurav</span> Sharma
-                    <br />Software
-                    <span className="poppins text-violet-400"> Engineer</span>
-                </h2>
-                <p className="text-base sm:text-lg md:text-xl">
-                    I build web applications with a strong focus on <span className="text-violet-400">backend reliability</span>,
-                    system behavior, and clean architecture. My primary stack includes Node.js, Express,
-                    PostgreSQL, MongoDB, and modern frontend frameworks like Next.js or React.
+        <section className="grid items-center gap-10 py-8 sm:py-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] lg:gap-16">
+            <div className="flex flex-col gap-6 text-center lg:text-left">
+                <p className="text-sm font-medium uppercase tracking-[0.16em] text-violet-300">
+                    Gaurav Sharma · Senior Software Engineer
                 </p>
-                <p className="text-base sm:text-lg md:text-xl">
-                    If you’re working on a problem that needs <span className="text-violet-400">clarity, scale, or stability</span>,
-                    I’d be glad to help.
+                <h1 className="text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
+                    I find and fix hard-to-reproduce backend bugs.
+                </h1>
+                <p className="mx-auto max-w-2xl text-base leading-7 text-slate-300 sm:text-lg lg:mx-0">
+                    An API times out only some of the time. A background job runs twice. Two systems disagree about an order. I trace what happened, explain the cause, and test the fix.
                 </p>
-                <button
-                    className="blueShadow mx-auto lg:mr-auto lg:ml-0 text-base sm:text-lg md:text-xl poppins relative overflow-hidden px-6 py-3 group rounded-full bg-white text-slate-950"
-                >
-                    <a href="#contact">
-                        <div className="absolute top-0 right-full w-full h-full bg-violet-400 opacity-20 group-hover:translate-x-full z-0 duration-200" />
-                        <h4 className="relative z-9">Get in touch &rarr;</h4>
+                <p className="mx-auto max-w-2xl text-base leading-7 text-slate-300 sm:text-lg lg:mx-0">
+                    I also build APIs, connect business tools, and automate repetitive work.
+                </p>
+                <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+                    <a className="primary-action" href="#contact">
+                        Describe your project
                     </a>
-                </button>
+                    <a className="secondary-action" href="#example">
+                        See a debugging example
+                    </a>
+                </div>
             </div>
-            <div className="relative shadow-2xl grid place-items-center">
-                <img
-                    src={"/images/profile.png"}
-                    alt="Zetane Engine"
-                    className="object-cover z-[2] max-h-[70vh]"
-                />
-            </div>
+            <EventDiagram compact />
         </section>
     );
 }
