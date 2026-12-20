@@ -23,46 +23,49 @@ export default function Header({ y }: { y: number }) {
 
     return (
         <header
-            className={`sticky top-0 z-20 border-b px-4 duration-200 sm:px-6 ${
-                y > 0
-                    ? "border-slate-800 bg-slate-950/95 py-3 backdrop-blur"
-                    : "border-transparent bg-transparent py-5"
+            className={`sticky top-0 z-10 flex items-center justify-between border-b border-solid px-4 duration-200 sm:px-6 ${
+                y > 0 ? "border-violet-950 bg-slate-950 py-4" : "border-transparent bg-transparent py-6"
             }`}
         >
-            <div className="flex items-center justify-between gap-4">
-                <a href="#top" className="rounded-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-300">
-                    Gaurav Sharma
+            <a href="#top" className="rounded-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-400">
+                <b className="poppins font-bold">Gaurav</b> Sharma
+            </a>
+            <button
+                type="button"
+                aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
+                aria-expanded={isMenuOpen}
+                aria-controls="mobile-navigation"
+                className="grid h-10 w-10 place-items-center rounded-full bg-slate-900 text-white duration-200 hover:bg-slate-800 md:hidden"
+                onClick={() => setIsMenuOpen((open) => !open)}
+            >
+                <i className={`fa-solid ${isMenuOpen ? "fa-xmark" : "fa-bars"}`} />
+            </button>
+            <nav className="hidden items-center gap-4 md:flex" aria-label="Primary">
+                {tabs.map((tab) => (
+                    <a key={tab.link} href={tab.link} className="duration-200 hover:text-violet-400">
+                        {tab.name}
+                    </a>
+                ))}
+                <a className="glow-button px-5 py-2" href="#contact">
+                    Describe your project
                 </a>
-                <button
-                    type="button"
-                    className="grid h-11 min-w-11 place-items-center rounded-md border border-slate-700 px-3 md:hidden"
-                    aria-expanded={isMenuOpen}
-                    aria-controls="mobile-navigation"
-                    onClick={() => setIsMenuOpen((open) => !open)}
-                >
-                    {isMenuOpen ? "Close" : "Menu"}
-                </button>
-                <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
-                    {tabs.map((tab) => (
-                        <a key={tab.link} className="nav-link" href={tab.link}>
-                            {tab.name}
-                        </a>
-                    ))}
-                    <a className="primary-action px-4 py-2" href="#contact">
-                        Describe your project
-                    </a>
-                </nav>
-            </div>
+            </nav>
             {isMenuOpen && (
-                <nav id="mobile-navigation" className="mt-3 grid gap-2 border-t border-slate-800 py-3 md:hidden" aria-label="Mobile">
-                    {tabs.map((tab) => (
-                        <button key={tab.link} type="button" className="rounded-md px-2 py-3 text-left hover:bg-slate-900" onClick={() => handleNavClick(tab.link)}>
-                            {tab.name}
-                        </button>
-                    ))}
-                    <a className="primary-action mt-1" href="#contact" onClick={() => setIsMenuOpen(false)}>
-                        Describe your project
-                    </a>
+                <nav id="mobile-navigation" className="absolute left-0 top-full w-full border-b border-violet-950 bg-slate-950 md:hidden" aria-label="Mobile">
+                    <ul className="flex flex-col gap-2 px-6 py-4">
+                        {tabs.map((tab) => (
+                            <li key={tab.link}>
+                                <button type="button" className="w-full py-2 text-left duration-200 hover:text-violet-400" onClick={() => handleNavClick(tab.link)}>
+                                    {tab.name}
+                                </button>
+                            </li>
+                        ))}
+                        <li>
+                            <a className="glow-button mt-1 w-full px-5 py-2" href="#contact" onClick={() => setIsMenuOpen(false)}>
+                                Describe your project
+                            </a>
+                        </li>
+                    </ul>
                 </nav>
             )}
         </header>

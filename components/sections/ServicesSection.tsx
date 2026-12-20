@@ -1,27 +1,39 @@
 import { services } from "../../data/content";
 
+const icons: Record<string, string> = {
+    debugging: "fa-solid fa-magnifying-glass",
+    integrations: "fa-solid fa-plug",
+    automation: "fa-solid fa-robot",
+};
+
 export default function ServicesSection() {
     return (
-        <section id="services" className="section-spacing">
-            <div className="section-heading">
-                <p>Ways to start</p>
-                <h2>Choose the outcome, then request a quote.</h2>
+        <section id="services" className="flex flex-col gap-16 py-20 lg:gap-24 lg:py-32">
+            <div className="flex flex-col gap-2 text-center">
+                <p className="text-lg sm:text-xl md:text-2xl">Ways to start</p>
+                <h2 className="text-3xl font-semibold sm:text-4xl md:text-5xl">
+                    Choose the outcome, then <span className="poppins text-violet-400">request a quote.</span>
+                </h2>
             </div>
-            <div className="grid gap-4 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-16 pt-6 lg:grid-cols-3 lg:gap-10">
                 {services.map((service) => (
-                    <article key={service.id} className="panel flex flex-col gap-5">
-                        <h3 className="text-2xl font-semibold">{service.name}</h3>
-                        <p className="text-slate-300">
-                            <span className="block text-sm uppercase tracking-[0.14em] text-slate-500">
-                                Example request
-                            </span>
-                            “{service.request}”
+                    <a
+                        key={service.id}
+                        href={`#contact?service=${service.id}`}
+                        className="group flex cursor-pointer flex-col gap-4 rounded-lg border border-solid border-violet-700 p-4 text-center duration-200 hover:border-violet-400 sm:p-6 md:p-8"
+                    >
+                        <div className="mx-auto -mt-12 grid place-items-center bg-slate-950 px-4 text-5xl duration-200 sm:-mt-14 md:text-6xl">
+                            <i className={icons[service.id]} />
+                        </div>
+                        <h3 className="text-xl font-medium sm:text-2xl md:text-3xl">{service.name}</h3>
+                        <p>
+                            <span className="text-violet-400">“{service.request}”</span>
                         </p>
-                        <p className="leading-7 text-slate-300">{service.outcome}</p>
-                        <a className="mt-auto font-medium text-violet-300 underline-offset-4 hover:underline" href={`#contact?service=${service.id}`}>
-                            Request a quote for this
-                        </a>
-                    </article>
+                        <p>{service.outcome}</p>
+                        <div className="mt-auto flex items-end">
+                            <p className="ml-auto">Request a quote &rarr;</p>
+                        </div>
+                    </a>
                 ))}
             </div>
         </section>

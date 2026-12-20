@@ -91,18 +91,20 @@ export default function EnquirySection() {
     };
 
     return (
-        <section id="contact" className="section-spacing scroll-mt-28">
-            <div className="section-heading">
-                <p>Start a project</p>
-                <h2>Describe the problem. I will reply with scope and cost.</h2>
+        <section id="contact" className="scroll-mt-28 py-20 lg:py-32">
+            <div className="mb-12 flex flex-col gap-2 text-center">
+                <p className="text-lg sm:text-xl md:text-2xl">Start a project</p>
+                <h2 className="text-3xl font-semibold sm:text-4xl md:text-5xl">
+                    Describe the problem. I will reply with <span className="poppins text-violet-400">scope and cost.</span>
+                </h2>
             </div>
-            <div className="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(18rem,0.6fr)]">
-                <form className="panel grid gap-5" onSubmit={onSubmit} noValidate>
+            <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[minmax(0,1.4fr)_18rem]">
+                <form className="grid gap-5 rounded-lg border border-solid border-violet-700 p-4 sm:p-6 md:p-8" onSubmit={onSubmit} noValidate>
                     <fieldset>
-                        <legend className="text-sm font-semibold text-white">What do you need help with?</legend>
-                        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                        <legend className="text-lg font-semibold">What do you need help with?</legend>
+                        <div className="mt-4 grid gap-3 sm:grid-cols-2">
                             {options.map((option) => (
-                                <label key={option.id} className="flex items-start gap-3 rounded-md border border-slate-800 bg-slate-950 p-3 text-sm leading-6">
+                                <label key={option.id} className="flex items-start gap-3 rounded-md border border-violet-950 px-3 py-3 leading-6">
                                     <input
                                         className="mt-1"
                                         type="radio"
@@ -151,28 +153,24 @@ export default function EnquirySection() {
                     <p className="text-sm leading-6 text-slate-400">
                         Do not include passwords, API keys, customer data, or production logs. This stays in your browser until you open or copy the draft.
                     </p>
-                    <div className="flex flex-col gap-3 sm:flex-row">
-                        <button className="primary-action" type="submit">Open email draft</button>
-                        <button className="secondary-action" type="button" onClick={copyBrief}>Copy project brief</button>
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                        <button className="glow-button px-6 py-3 text-base" type="submit">Open email draft &rarr;</button>
+                        <button className="rounded-full px-5 py-3 text-violet-400 duration-200 hover:text-violet-300" type="button" onClick={copyBrief}>Copy project brief</button>
                     </div>
-                    {notice && <p role="status" className="text-sm leading-6 text-violet-200">{notice}</p>}
+                    {notice && <p role="status" className="leading-6 text-violet-300">{notice}</p>}
                     {draft && (
-                        <pre className="overflow-x-auto whitespace-pre-wrap rounded-md bg-slate-950 p-4 text-sm leading-6 text-slate-300">
+                        <pre className="overflow-x-auto whitespace-pre-wrap rounded-md border border-violet-950 bg-black p-4 text-sm leading-6 text-slate-200">
                             {`To: ${site.email}\nSubject: ${subject}\n\n${draft}`}
                         </pre>
                     )}
                 </form>
 
-                <aside className="panel h-fit">
-                    <h3 className="text-xl font-semibold">Prefer email directly?</h3>
-                    <p className="mt-3 leading-7 text-slate-300">Use the same address. The form only prepares a draft; it does not send anything.</p>
-                    <a className="mt-5 block break-all font-medium text-violet-300 underline-offset-4 hover:underline" href={`mailto:${site.email}`}>
+                <aside className="h-fit rounded-lg border border-solid border-violet-700 p-6 text-center">
+                    <p className="mx-auto bg-white px-4 py-2 font-medium text-slate-950">Prefer email directly?</p>
+                    <p className="mt-4">The form only prepares a draft. It does not send anything.</p>
+                    <a className="mt-4 block break-all text-violet-400" href={`mailto:${site.email}`}>
                         {site.email}
                     </a>
-                    <div className="mt-6 space-y-3">
-                        <a className="block text-slate-300 underline-offset-4 hover:text-white hover:underline" href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-                        <a className="block text-slate-300 underline-offset-4 hover:text-white hover:underline" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    </div>
                 </aside>
             </div>
         </section>

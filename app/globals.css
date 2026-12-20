@@ -7,19 +7,57 @@ html {
     scroll-padding-top: 5.5rem;
 }
 
-body {
+* {
     font-family: Roboto, sans-serif;
-    background:
-        radial-gradient(circle at top left, rgba(109, 40, 217, 0.16), transparent 32rem),
-        #020617;
 }
 
 h1,
 h2,
 h3,
-h4 {
+h4,
+.poppins {
     font-family: Poppins, sans-serif;
-    letter-spacing: -0.025em;
+}
+
+.blueShadow,
+.glow-button {
+    box-shadow: 0px 14px 55px rgba(109, 40, 217, 0.45);
+}
+
+.glow-button {
+    position: relative;
+    z-index: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: #fff;
+    color: #020617;
+    font-family: Poppins, sans-serif;
+    font-weight: 600;
+    text-align: center;
+}
+
+.glow-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 100%;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    background: rgba(167, 139, 250, 0.2);
+    transition: transform 200ms;
+}
+
+.glow-button:hover::before {
+    transform: translateX(100%);
+}
+
+.glow-button:focus-visible {
+    outline: 2px solid #c4b5fd;
+    outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -36,39 +74,7 @@ h4 {
 }
 
 @layer components {
-    .section-spacing {
-        @apply py-16 sm:py-20;
-    }
-
-    .section-heading {
-        @apply mx-auto mb-8 max-w-3xl text-center;
-    }
-
-    .section-heading p {
-        @apply text-sm font-semibold uppercase tracking-[0.16em] text-violet-300;
-    }
-
-    .section-heading h2 {
-        @apply mt-3 text-3xl font-semibold leading-tight text-white sm:text-4xl;
-    }
-
-    .panel {
-        @apply rounded-lg border border-slate-800 bg-slate-900/70 p-5 sm:p-6;
-    }
-
-    .primary-action {
-        @apply inline-flex min-h-11 items-center justify-center rounded-full bg-white px-5 py-3 text-center font-semibold text-slate-950 outline-none ring-violet-300 hover:bg-violet-100 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950;
-    }
-
-    .secondary-action {
-        @apply inline-flex min-h-11 items-center justify-center rounded-full border border-slate-600 px-5 py-3 text-center font-semibold text-white outline-none ring-violet-300 hover:border-violet-300 focus-visible:ring-2;
-    }
-
-    .nav-link {
-        @apply rounded-sm text-slate-300 outline-none ring-violet-300 hover:text-white focus-visible:ring-2;
-    }
-
     .field {
-        @apply w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 font-normal text-white outline-none ring-violet-300 placeholder:text-slate-500 focus:ring-2;
+        @apply w-full rounded-md border border-violet-900 bg-slate-950 px-3 py-2 text-white outline-none placeholder:text-slate-500 focus:border-violet-400;
     }
 }

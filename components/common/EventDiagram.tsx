@@ -11,28 +11,23 @@ const steps = [
 
 export default function EventDiagram({ compact = false }: EventDiagramProps) {
     return (
-        <figure
-            className="rounded-lg border border-slate-800 bg-slate-900/80 p-5 text-left"
-            aria-label="Example of two deliveries producing one invoice"
-        >
-            <figcaption className="mb-5 flex items-center justify-between gap-4">
-                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-violet-300">
-                    Example
-                </span>
-                <span className="text-xs text-slate-400">Fictional data</span>
+        <figure aria-label="Example of two deliveries producing one invoice">
+            <figcaption className="mb-6 flex items-center justify-between gap-4 text-sm">
+                <span className="poppins font-semibold text-violet-400">Example</span>
+                <span className="text-slate-400">Fictional data</span>
             </figcaption>
-            <ol className={`grid gap-3 ${compact ? "" : "sm:grid-cols-4"}`}>
+            <ol className={`grid gap-8 ${compact ? "" : "sm:grid-cols-2 lg:grid-cols-4"}`}>
                 {steps.map((step, index) => (
-                    <li key={step.label} className="rounded-md border border-slate-800 bg-slate-950 p-3">
-                        <p className="text-xs text-slate-500">0{index + 1}</p>
-                        <p className="mt-1 font-medium text-white">{step.label}</p>
-                        <p className="mt-1 text-sm text-slate-400">{step.detail}</p>
+                    <li key={step.label}>
+                        <p className="poppins text-4xl font-semibold text-slate-500 sm:text-5xl">0{index + 1}</p>
+                        <p className="mt-3 text-xl sm:text-2xl">{step.label}</p>
+                        <p className="mt-2 text-slate-300">{step.detail}</p>
                     </li>
                 ))}
             </ol>
             {!compact && (
-                <p className="mt-4 text-sm leading-6 text-slate-400">
-                    The second box is another delivery of the same event, not a second order.
+                <p className="mt-6 text-slate-300">
+                    The second delivery is the same event, not a second order.
                 </p>
             )}
         </figure>
