@@ -1,6 +1,6 @@
 # Portfolio Website (Next.js)
 
-Freelance-focused portfolio for Gaurav Sharma. It presents backend diagnosis, API integrations, and workflow automation, with a reproducible debugging example and a browser-side project brief.
+Freelance-focused portfolio for Gaurav Sharma. AI workflows are the lead offer. API integrations and backend diagnosis are secondary. The page includes a public AI project, a fictional debugging example, and a browser-side project brief.
 
 ## Features
 
@@ -28,7 +28,7 @@ The app becomes available at http://localhost:3000.
 3. Run the debugging example:
 
 ```bash
-npx tsx examples/duplicate-invoice/run-check.ts
+npm run check:example
 ```
 
 The expected result is 3 delivery attempts, 3 invoices before the identity check, 2 distinct events, and 2 invoices after it.
@@ -38,6 +38,7 @@ The expected result is 3 delivery attempts, 3 invoices before the identity check
 - `npm run dev` — start the Next.js development server
 - `npm run build` — generate the production build
 - `npm run start` — serve the production build locally
+- `npm run check:example` — replay the fictional duplicate-invoice fixture
 
 ## Project Structure
 

@@ -1,7 +1,9 @@
-export type ServiceId = "debugging" | "integrations" | "automation" | "other";
+export type CatalogServiceId = "automation" | "integrations" | "debugging";
+
+export type ServiceId = CatalogServiceId | "other";
 
 export interface Service {
-    id: Exclude<ServiceId, "other">;
+    id: CatalogServiceId;
     name: string;
     request: string;
     outcome: string;

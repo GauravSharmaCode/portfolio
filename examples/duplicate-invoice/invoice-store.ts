@@ -2,20 +2,23 @@ import { Invoice, SOURCE } from "./events";
 
 export interface DeliveryResult {
     created: boolean;
+    conflict: boolean;
     invoice: Invoice;
 }
 
+function cloneInvoice(invoice: Invoice): Invoice {
+    return { ...invoice };
+}
+
 export class InvoiceStore {
-    private readonly invoices: Invoice[] = [];
+    private readonly invoices = new Map<string, Invoice>();
     private nextId = 1;
 
     create(eventId: string, orderId: string, amount: number): DeliveryResult {
-        const existing = this.invoices.find(
-            (invoice) => invoice.source === SOURCE && invoice.eventId === eventId,
-        );
-
+        const existing = this.invoices.get(eventId);
         if (existing) {
-            return { created: false, invoice: existing };
+            const conflict = existing.orderId !== orderId || existing.amount !== amount;
+            return { created: false, conflict, invoice: cloneInvoice(existing) };
         }
 
         const invoice: Invoice = {
@@ -25,12 +28,12 @@ export class InvoiceStore {
             orderId,
             amount,
         };
-        this.invoices.push(invoice);
-        return { created: true, invoice };
+        this.invoices.set(eventId, invoice);
+        return { created: true, conflict: false, invoice: cloneInvoice(invoice) };
     }
 
     list(): Invoice[] {
-        return [...this.invoices];
+        return [...this.invoices.values()].map(cloneInvoice);
     }
 }
 
@@ -47,10 +50,10 @@ export class UnsafeInvoiceStore {
             amount,
         };
         this.invoices.push(invoice);
-        return { created: true, invoice };
+        return { created: true, conflict: false, invoice: cloneInvoice(invoice) };
     }
 
     list(): Invoice[] {
-        return [...this.invoices];
+        return this.invoices.map(cloneInvoice);
     }
 }

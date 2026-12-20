@@ -8,16 +8,16 @@ export const site = {
     github: "https://github.com/GauravSharmaCode",
     linkedin: "https://www.linkedin.com/in/gauravsharmacode/",
     description:
-        "Gaurav Sharma investigates hard-to-reproduce backend bugs and builds APIs, integrations, and workflow automation. Request a scoped quote.",
+        "Gaurav Sharma builds practical AI workflows and connects them to existing systems. Backend diagnosis is available as a separate engagement. Request a scoped quote.",
 };
 
 export const services: Service[] = [
     {
-        id: "debugging",
-        name: "Backend diagnosis & bug fixes",
-        request: "Some orders appear twice and we cannot reproduce it.",
+        id: "automation",
+        name: "AI workflows & automation",
+        request: "Our team looks up the same record in three tools, and a chat window cannot safely do it.",
         outcome:
-            "A scoped investigation of one issue, findings with evidence, and a recommended next step. If the cause is uncertain, you get what was ruled out and what to capture next. Implementation is quoted separately unless already included.",
+            "One defined workflow, or a scoped AI connection to an approved data source, with access limits, error handling, and a handover guide. Model Context Protocol (MCP) is one implementation option.",
     },
     {
         id: "integrations",
@@ -27,25 +27,15 @@ export const services: Service[] = [
             "An agreed endpoint or integration, handling for expected failure cases, tests, and setup instructions.",
     },
     {
-        id: "automation",
-        name: "Workflow & AI automation",
-        request: "Our team manually looks up the same information in three tools.",
+        id: "debugging",
+        name: "Backend diagnosis & bug fixes",
+        request: "Some orders appear twice and we cannot reproduce it.",
         outcome:
-            "One defined workflow, or a scoped AI connection to an approved data source, with access limits, error handling, and a handover guide. Model Context Protocol (MCP) is one implementation option.",
+            "A scoped investigation of one issue, findings with evidence, and a recommended next step. If the cause is uncertain, you get what was ruled out and what to capture next. Implementation is quoted separately unless already included.",
     },
 ];
 
 export const projects: Project[] = [
-    {
-        name: "Document Search Service",
-        problem: "A document API needs search without exposing one tenant's records to another.",
-        decision:
-            "Keep document metadata in PostgreSQL, search text in Elasticsearch, and require a tenant identifier at the API boundary.",
-        behavior:
-            "The public prototype includes tenant-scoped document and search routes, Redis caching and rate limiting, health checks, and Docker setup instructions.",
-        href: "https://github.com/GauravSharmaCode/document-search-service",
-        linkLabel: "Inspect Document Search Service",
-    },
     {
         name: "pi-memory",
         problem: "An AI agent needs durable local context without sending its memory store to a hosted service.",
@@ -66,9 +56,23 @@ export const projects: Project[] = [
         href: "https://github.com/GauravSharmaCode/AI-Study-Planner",
         linkLabel: "Inspect AI Study Planner",
     },
+    {
+        name: "Document Search Service",
+        problem: "A document API needs search without exposing one tenant's records to another.",
+        decision:
+            "Keep document metadata in PostgreSQL, search text in Elasticsearch, and require a tenant identifier at the API boundary.",
+        behavior:
+            "The public prototype includes tenant-scoped document and search routes, Redis caching and rate limiting, health checks, and Docker setup instructions.",
+        href: "https://github.com/GauravSharmaCode/document-search-service",
+        linkLabel: "Inspect Document Search Service",
+    },
 ];
 
 export const skillGroups: SkillGroup[] = [
+    {
+        name: "Automation",
+        skills: ["MCP servers", "AI workflows", "Local agents"],
+    },
     {
         name: "Backend",
         skills: ["TypeScript", "Node.js", "Express", "REST APIs"],
@@ -81,26 +85,22 @@ export const skillGroups: SkillGroup[] = [
         name: "Cloud",
         skills: ["AWS Lambda", "SQS", "EventBridge", "Docker"],
     },
-    {
-        name: "Automation",
-        skills: ["MCP servers", "Background jobs", "AI-assisted workflows"],
-    },
 ];
 
 export const processSteps = [
     {
         name: "Scope",
         description:
-            "Send the symptom or outcome you want. I confirm what I need, what you will receive, and the cost before paid work starts.",
+            "Send the outcome you want, including which tools an AI workflow may use. I confirm what I need, what you will receive, and the cost before paid work starts.",
     },
     {
-        name: "Investigate or build",
+        name: "Build or investigate",
         description:
-            "I work against the agreed scope and share material findings or progress rather than disappearing until handover.",
+            "I build the agreed workflow or integration, or investigate one backend issue, and share material progress rather than disappearing until handover.",
     },
     {
         name: "Verify and hand over",
         description:
-            "You receive the findings or code, the steps used to verify it, setup notes where relevant, and any remaining risks.",
+            "You receive the workflow or findings, the steps used to verify it, setup notes where relevant, and any remaining risks.",
     },
 ];
