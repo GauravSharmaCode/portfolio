@@ -6,13 +6,13 @@ import "./globals.css";
 
 export const metadata: Metadata = {
     metadataBase: new URL(site.url),
-    title: "Gaurav Sharma | Backend bug fixes and automation",
+    title: "Gaurav Sharma | AI workflows and automation",
     description: site.description,
     alternates: {
         canonical: "/",
     },
     openGraph: {
-        title: "Gaurav Sharma | Backend bug fixes and automation",
+        title: "Gaurav Sharma | AI workflows and automation",
         description: site.description,
         url: site.url,
         siteName: site.name,
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: "Gaurav Sharma | Backend bug fixes and automation",
+        title: "Gaurav Sharma | AI workflows and automation",
         description: site.description,
         images: ["/images/profile.png"],
     },

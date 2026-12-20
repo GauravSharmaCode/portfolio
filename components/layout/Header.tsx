@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { followLink, openEnquiry, scrollToSection } from "../common/navigation";
 
 interface Tab {
     name: string;
@@ -16,9 +17,23 @@ const tabs: Tab[] = [
 export default function Header({ y }: { y: number }) {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-    const handleNavClick = (link: string) => {
+    useEffect(() => {
+        const onPopState = () => {
+            const id = window.location.hash.replace(/^#/, "").split("?")[0];
+            if (id) {
+                scrollToSection(id);
+                return;
+            }
+            window.scrollTo({ top: 0, behavior: "auto" });
+        };
+        window.addEventListener("popstate", onPopState);
+        return () => window.removeEventListener("popstate", onPopState);
+    }, []);
+
+    const handleNavClick = (event: { preventDefault: () => void }, link: string) => {
+        event.preventDefault();
         setIsMenuOpen(false);
-        document.querySelector(link)?.scrollIntoView({ behavior: "smooth" });
+        followLink(link);
     };
 
     return (
@@ -27,7 +42,11 @@ export default function Header({ y }: { y: number }) {
                 y > 0 ? "border-violet-950 bg-slate-950 py-4" : "border-transparent bg-transparent py-6"
             }`}
         >
-            <a href="#top" className="rounded-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-400">
+            <a
+                href="#top"
+                className="rounded-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-400"
+                onClick={(event) => handleNavClick(event, "#top")}
+            >
                 <b className="poppins font-bold">Gaurav</b> Sharma
             </a>
             <button
@@ -42,11 +61,19 @@ export default function Header({ y }: { y: number }) {
             </button>
             <nav className="hidden items-center gap-4 md:flex" aria-label="Primary">
                 {tabs.map((tab) => (
-                    <a key={tab.link} href={tab.link} className="duration-200 hover:text-violet-400">
+                    <a key={tab.link} href={tab.link} className="duration-200 hover:text-violet-400" onClick={(event) => handleNavClick(event, tab.link)}>
                         {tab.name}
                     </a>
                 ))}
-                <a className="glow-button px-5 py-2" href="#contact">
+                <a
+                    className="glow-button px-5 py-2"
+                    href="?service=automation#contact"
+                    onClick={(event) => {
+                        event.preventDefault();
+                        setIsMenuOpen(false);
+                        openEnquiry("automation");
+                    }}
+                >
                     Describe your project
                 </a>
             </nav>
@@ -55,13 +82,21 @@ export default function Header({ y }: { y: number }) {
                     <ul className="flex flex-col gap-2 px-6 py-4">
                         {tabs.map((tab) => (
                             <li key={tab.link}>
-                                <button type="button" className="w-full py-2 text-left duration-200 hover:text-violet-400" onClick={() => handleNavClick(tab.link)}>
+                                <a href={tab.link} className="block w-full py-2 text-left duration-200 hover:text-violet-400" onClick={(event) => handleNavClick(event, tab.link)}>
                                     {tab.name}
-                                </button>
+                                </a>
                             </li>
                         ))}
                         <li>
-                            <a className="glow-button mt-1 w-full px-5 py-2" href="#contact" onClick={() => setIsMenuOpen(false)}>
+                            <a
+                                className="glow-button mt-1 w-full px-5 py-2"
+                                href="?service=automation#contact"
+                                onClick={(event) => {
+                                    event.preventDefault();
+                                    setIsMenuOpen(false);
+                                    openEnquiry("automation");
+                                }}
+                            >
                                 Describe your project
                             </a>
                         </li>

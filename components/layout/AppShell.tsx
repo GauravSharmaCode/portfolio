@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Script from "next/script";
 import Header from "./Header";
 import Footer from "./Footer";
+import { scrollBehavior } from "../common/navigation";
 
 declare global {
     interface Window {
@@ -23,10 +24,20 @@ export default function AppShell({ children }: { children: ReactNode }) {
     const [scrollY, setScrollY] = useState(0);
 
     useEffect(() => {
-        const handleScroll = () => setScrollY(window.scrollY);
+        let frame = 0;
+        const handleScroll = () => {
+            if (frame) return;
+            frame = window.requestAnimationFrame(() => {
+                setScrollY(window.scrollY);
+                frame = 0;
+            });
+        };
         handleScroll();
         window.addEventListener("scroll", handleScroll, { passive: true });
-        return () => window.removeEventListener("scroll", handleScroll);
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+            if (frame) window.cancelAnimationFrame(frame);
+        };
     }, []);
 
     useEffect(() => {
@@ -51,7 +62,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
                     <button
                         type="button"
                         aria-label="Back to top"
-                        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                        onClick={() => window.scrollTo({ top: 0, behavior: scrollBehavior() })}
                         className="ml-auto grid aspect-square place-items-center rounded-full bg-slate-900 px-3 text-violet-400 hover:bg-slate-800 sm:px-4"
                     >
                         <i className="fa-solid fa-arrow-up" />

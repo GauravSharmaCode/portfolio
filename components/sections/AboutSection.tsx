@@ -11,10 +11,10 @@ export default function AboutSection() {
             </div>
             <div className="mx-auto flex w-full max-w-[800px] flex-col gap-12">
                 <p className="text-base sm:text-lg md:text-xl">
-                    I am a Senior Software Engineer at R Systems International. My work centers on production debugging, distributed workflows, asynchronous failure handling, and automation.
+                    I am a Senior Software Engineer at R Systems International. I build practical AI workflows, connect them to existing tools, and keep the access boundary explicit.
                 </p>
                 <p className="text-base sm:text-lg md:text-xl">
-                    For a freelance engagement, that means I can investigate an existing backend, build the agreed API or integration, and document how to verify the result. Employment work and these public examples are separate.
+                    Backend diagnosis is the secondary engagement: duplicate work, timeouts, and systems that disagree. Employment work and these public examples are separate.
                 </p>
             </div>
             <div className="mx-auto grid w-full max-w-[1000px] gap-10 sm:grid-cols-2 lg:grid-cols-4">
